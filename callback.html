@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex"><meta name="referrer" content="no-referrer">
+<title>Ashgrove Publisher &middot; sign-in</title><link rel="stylesheet" href="style.css"></head>
+<body><div class="wrap">
+<header><a class="home" href="./">Ashgrove Tellings &middot; Honey Moth Studio</a></header>
+<h1 id="h">Almost done</h1>
+<p id="msg" class="lede">Copy the whole address below and paste it into the Ashgrove Publisher window on the studio computer.</p>
+<div class="card"><p id="url" style="word-break:break-all;font-family:Consolas,monospace;font-size:14px"></p>
+<p><button id="copy" style="font:inherit;padding:8px 16px;cursor:pointer">Copy</button></p></div>
+<p class="note">This page sends nothing anywhere. The code in the address works once and only for the studio's own app.</p>
+<script>
+var q=new URLSearchParams(location.search),u=document.getElementById('url');
+if(q.get('error')){document.getElementById('h').textContent='Sign-in was not completed';document.getElementById('msg').textContent='TikTok said: '+(q.get('error_description')||q.get('error'));}
+u.textContent=location.href;
+document.getElementById('copy').onclick=function(){navigator.clipboard.writeText(location.href).then(function(){document.getElementById('copy').textContent='Copied';});};
+</script>
+<footer><a href="terms.html">Terms of Service</a><a href="privacy.html">Privacy Policy</a></footer>
+</div></body></html>
